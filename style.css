@@ -1,0 +1,318 @@
+@charset "UTF-8";
+
+/* === ベーススタイル === */
+/* 全体の見た目の設定 */
+body {
+    font-family: sans-serif;
+    color: #333;
+    line-height: 1.6;
+    background-color: #f9f9f9; /* ごく薄いグレー背景で目に優しく */
+}
+
+/* 基本的なリセット（余計な隙間を消す） */
+h1, h2, h3, p, ul, li {
+    margin: 0;
+    padding: 0;
+}
+
+ul {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: opacity 0.3s; /* ホバー時にふわっと変化させる */
+}
+
+a:hover {
+    opacity: 0.7;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    vertical-align: bottom;
+}
+
+/* コンテナ（コンテンツの幅を中央に揃えるためのクラス） */
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 40px; /* 左右の余白 */
+}
+
+/* セクション共通のスタイル */
+.section {
+    padding: 60px 0;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 50px;
+    position: relative;
+    padding-bottom: 15px;
+}
+
+/* セクションタイトルの下線 */
+.section-title::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background-color: #4a90e2; /* 信頼感のあるブルー */
+}
+
+.section-lead {
+    text-align: center;
+    margin-bottom: 40px;
+    color: #666;
+}
+
+/* === ヘッダー === */
+header {
+    background-color: #fff;
+    padding: 20px 0;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05); /* 軽い影 */
+    position: sticky; /* スクロールしても追従する */
+    top: 0;
+    z-index: 100;
+}
+
+header .container {
+    display: flex; /* Flexboxで横並び */
+    justify-content: space-between; /* タイトルとナビゲーションを左右に寄せる */
+    align-items: center;
+}
+
+.site-title {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.nav-list {
+    display: flex;
+    gap: 30px; /* メニュー間の隙間 */
+}
+
+.nav-list a {
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+/* === メインビジュアル === */
+.hero {
+    background-color: #eaf3fc; /* 薄い水色 */
+    padding: 80px 0;
+    display: flex;
+    align-items: center;
+}
+
+.hero-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+}
+
+.hero-text h2 {
+    font-size: 2.2rem;
+    line-height: 1.4;
+    margin-bottom: 20px;
+    color: #2c3e50;
+}
+
+.hero-text p {
+    font-size: 1.1rem;
+    color: #555;
+}
+
+.hero-image {
+    flex-shrink: 0; /* 画像が縮まないようにする */
+    width: 200px;
+    height: 200px;
+    border-radius: 50%; /* まるくする */
+    overflow: hidden;
+    border: 5px solid #fff;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.hero-image img{
+    width: 100%;
+    height: auto;
+}
+
+/* === メインコンテンツ === */
+main {
+    background-color: #fff;
+    padding-top: 40px;
+    padding-bottom: 60px;
+    margin-top: -30px; /* ヘッダーの下に少し潜り込ませるデザイン */
+    border-radius: 10px;
+    position: relative;
+    z-index: 1;
+    margin-bottom: 60px;
+}
+
+/* 1. About */
+.about-content {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+}
+
+.about-text h3 {
+    font-size: 1.4rem;
+    margin-bottom: 5px;
+}
+
+.job-title {
+    color: #4a90e2;
+    font-weight: bold;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+}
+
+/* 2. Skills (Gridレイアウト) */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* レスポンシブなグリッド */
+    gap: 30px;
+}
+
+.skill-card {
+    background-color: #f4f7f9;
+    padding: 30px;
+    border-radius: 8px;
+    border-left: 5px solid #4a90e2; /* 左側にアクセントライン */
+}
+
+.skill-card h3 {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 10px;
+}
+
+.skill-card ul {
+    font-size: 0.95rem;
+    line-height: 1.8;
+}
+
+/* 3. Works (Flexboxでカードレイアウト) */
+.works-grid {
+    display: flex;
+    flex-direction: column; /* 縦並び */
+    gap: 30px;
+}
+
+.work-item {
+    display: flex;
+    gap: 20px;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: #fff;
+}
+
+/* 画像の代わりにプレースホルダーを表示 */
+.work-img-placeholder {
+    width: 200px;
+    background-color: #ddd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #777;
+    font-size: 0.9rem;
+}
+
+.work-info {
+    padding: 20px;
+}
+
+.work-info h3 {
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+}
+
+.work-tag {
+    font-size: 0.8rem;
+    color: #4a90e2;
+    background-color: #eaf3fc;
+    padding: 2px 8px;
+    border-radius: 4px;
+    display: inline-block;
+    margin-bottom: 10px;
+}
+
+.work-info p {
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+}
+
+.btn-small {
+    display: inline-block;
+    background-color: #4a90e2;
+    color: #fff;
+    padding: 5px 15px;
+    font-size: 0.85rem;
+    border-radius: 4px;
+}
+
+/* === フッター === */
+footer {
+    background-color: #333;
+    color: #fff;
+    text-align: center;
+    padding: 30px 0;
+    font-size: 0.8rem;
+}
+
+.note {
+    margin-top: 10px;
+    color: #aaa;
+    font-size: 0.75rem;
+}
+
+/* === レスポンシブ対応（スマホ） === */
+/* 画面幅が768px以下の場合に適用 */
+@media (max-width: 768px) {
+    .section-title {
+        font-size: 1.7rem;
+        margin-bottom: 30px;
+    }
+
+    /* ヘッダーのナビゲーションを縦並びに変更 */
+    header .container {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .nav-list {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    /* メインビジュアルの文字サイズ調整 */
+    .hero {
+        padding: 40px 0;
+    }
+    .hero-inner {
+        flex-direction: column-reverse; /* 画像が下、文字が上に来る */
+        text-align: center;
+        gap: 20px;
+    }
+
+    .hero-text h2 {
+        font-size: 1.6rem;
+    }
+
+    .hero-image {
+        width: 150px;
+    }
+}
